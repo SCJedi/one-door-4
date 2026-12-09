@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepers' setup walkthrough</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+
+<h1>Keepers' setup walkthrough</h1>
+<p class="lead">For {K} and {B}. Work top to bottom. Expect a few sittings over two or three weeks; three to five accounts a sitting is a good pace.
+Each phase opens with why it exists and closes with a question to check you could explain it to the other keeper. Read <a href="plan.html">the plan</a> first if you have not. Any word you do not know is on the <a href="words.html">What is...?</a> page.</p>
+<p class="small" id="overall"></p>
+<div id="storebox"></div>
+<div class="note">Menu names in apps and on websites change. Where a path here does not match, use the search box inside that app's settings.
+You need a password manager that offers three things: a vault shared between several people, emergency access, and a one-time share link. Several well-known ones do (Bitwarden, 1Password and others); some of these features are on paid or family plans, so check before choosing.</div>
+
+<!-- ============ PHASE 0 ============ -->
+<details class="card" data-phase open>
+<summary>Phase 0. Agree it together <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> Before touching a single lock, ask whose house it is. It is the Owner's. Everything that follows is done with their yes, or under a legal document that speaks for them. Skip this, and the first bank clerk who asks "and who are you?" stops the whole thing.</div>
+<label class="check"><input type="checkbox" id="a1"><span><strong>Talk with {O}.</strong> In plain words: "We will keep your passwords for you so you never need to remember them. They are still yours." Get a clear yes. If {O} cannot decide this, {A} decides within the power of attorney.</span></label>
+<label class="check"><input type="checkbox" id="a2"><span><strong>Name the three roles</strong> (Keeper, Backup keeper, POA agent) and enter the names and phone numbers on the <a href="setup.html">Names</a> page. Example: Keeper is the daughter who lives nearby, Backup is her brother in another city, POA agent is whoever the legal document names.</span></label>
+<label class="check"><input type="checkbox" id="a3"><span><strong>Read the power of attorney</strong> (or ask the attorney). Two questions: is it in effect now or only on incapacity, and does it mention digital or online accounts? Write the answers in the workbook log.</span></label>
+<label class="check"><input type="checkbox" id="a4"><span><strong>Agree the rules with the family.</strong> Send them the <a href="family.html">family page</a>. One door, no guessing, no paper, nothing to callers.</span></label>
+<label class="check"><input type="checkbox" id="a5"><span><strong>Put the review in both keepers' calendars,</strong> repeating every three months. Pick a fixed slot such as the first Sunday of the quarter.</span></label>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> If the Owner says no, what do you do?</summary><p>You stop. Offer something smaller, such as one person holding only the phone's passcode, and come back to it later. A legal document takes over only when the Owner cannot decide, not when they decide differently from you.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 1 ============ -->
+<details class="card" data-phase>
+<summary>Phase 1. Build the vault <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> Build the cabinet before you collect the keys. Otherwise the first password you change has nowhere to go but a scrap of paper, and the old habit has restarted on day one.</div>
+<label class="check"><input type="checkbox" id="b1"><span><strong>Each keeper has their own password-manager account</strong> with their own master passphrase: four or more unrelated words. Never share a master passphrase. The company cannot reset it for you.</span></label>
+<label class="check"><input type="checkbox" id="b2"><span><strong>Turn on two-step login</strong> on each keeper's password-manager account and write down the recovery code it gives you.</span></label>
+<label class="check"><input type="checkbox" id="b3"><span><strong>Create a shared vault for {O}</strong> (some products call it an organization, a collection or a shared folder). Invite {B} and {A}. Keepers can edit; the POA agent can be view-only.</span></label>
+<label class="check"><input type="checkbox" id="b4"><span><strong>Set up Emergency Access between the two keepers,</strong> each naming the other, with a waiting time of a few days. This covers a keeper being ill or gone.</span></label>
+<label class="check"><input type="checkbox" id="b5"><span><strong>Each keeper writes their own emergency sheet by hand:</strong> password-manager sign-in email, master passphrase, two-step recovery code. Locked away at home. The <a href="printouts.html">printouts page</a> has a blank.</span></label>
+<label class="check"><input type="checkbox" id="b6"><span><strong>Install the password manager on each keeper's phone and computer.</strong> Test: {B} opens an item that {K} created.</span></label>
+<label class="check"><input type="checkbox" id="b7"><span><strong>Agree how items are written.</strong> Name: "{O} - Bank name". Each item holds the web address, username, password, and in the notes: where reset messages go, security answers, and the date last tested.</span></label>
+<label class="check"><input type="checkbox" id="b8"><span><strong>Decide about the password manager on {O}'s own devices.</strong> The default is no. Add it only if {O} uses websites alone most days and someone keeps it unlocked with face or fingerprint.</span></label>
+<div class="note">Passwords for {O}'s accounts are made by the generator, long and different for every account, because nobody has to remember them.
+The few that a person must type by hand (device passcodes, the Apple Account password, the email password) are better as a passphrase of words.</div>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> Why does each keeper have their own passphrase instead of sharing one?</summary><p>A shared passphrase cannot be taken back from one person without changing it for everybody, and you cannot tell who opened the cabinet. Separate ones mean a keeper can be removed cleanly.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 2 ============ -->
+<details class="card" data-phase>
+<summary>Phase 2. Secure the four roots, in this order <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> Do the locksmith first. Once the email and the phone number are secure, every later mistake can be undone with "Forgot password". And change one thing at a time, testing in between: if you change two locks at once and the door will not open, you cannot tell which one you got wrong.</div>
+<p>Change one root, test it, then move to the next. Never change two in one sitting without testing between them.</p>
+<label class="check"><input type="checkbox" id="c1"><span><strong>Main email.</strong> Sign in. Set a new passphrase, vault first. Recovery phone: {O}'s mobile and a keeper's. Recovery email: a keeper's. Turn on two-step sign-in, keep the authenticator code in the vault, and save the backup codes in the vault.</span></label>
+<label class="check"><input type="checkbox" id="c2"><span><strong>Check the mailbox for tampering:</strong> forwarding rules, filters, connected apps and signed-in devices. Remove anything nobody recognises. Scammers add silent forwarding.</span></label>
+<label class="check"><input type="checkbox" id="c3"><span><strong>Watch the mailbox.</strong> Add it to both keepers' mail apps, or forward a copy to the Keeper. Reset messages, bills and scam attempts then reach someone who will notice.</span></label>
+<label class="check"><input type="checkbox" id="c4"><span><strong>Mobile carrier.</strong> Online account in the vault. Set an account PIN. Ask for a SIM or port-out lock so the number cannot be moved to another phone. Add a keeper as an authorised user.</span></label>
+<label class="check"><input type="checkbox" id="c5"><span><strong>Apple Account</strong> (or Google account on Android). Do the full keeper checklist on <a href="phone.html">the phone page</a>: backup on, contacts in iCloud, trusted number, recovery contact, legacy contact.</span></label>
+<label class="check"><input type="checkbox" id="c6"><span><strong>Every device.</strong> Phone, tablet, computer: one vault note each with its passcode, that backup is on, updates are automatic, and Find My is on.</span></label>
+<label class="check"><input type="checkbox" id="c7"><span><strong>Write and seal the envelope.</strong> By hand: email password, Apple Account password, device passcodes, carrier PIN, and where the keepers' emergency sheets are. Seal it, sign across the flap, date it. {A} keeps it locked away.</span></label>
+<label class="check"><input type="checkbox" id="c8"><span><strong>Prove it.</strong> {B}, alone, using only the vault, signs in to the main email from their own computer.</span></label>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> The Backup keeper has never signed in to the main email alone. Is the email finished?</summary><p>No. It is believed to work, which is what everyone thought about the notebook. The last tick box in this phase exists for exactly this.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 3 ============ -->
+<details class="card" data-phase>
+<summary>Phase 3. Find every account <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> You are drawing the floor plan. Nobody remembers all their own doors, so do not ask memory; follow the evidence. Every account leaves tracks: an email, a charge on a statement, an app, a letter in the post.</div>
+<p>Each find becomes a line in the <a href="workbook.html">workbook</a>. No passwords go in the workbook.</p>
+<label class="check"><input type="checkbox" id="d1"><span><strong>Open the workbook and press "Add starter list".</strong> Delete lines that do not apply, rename the rest to the real company.</span></label>
+<label class="check"><input type="checkbox" id="d2"><span><strong>Paper.</strong> Collect every notebook, pad, sticky note and card into one box. Do not throw any away yet.</span></label>
+<label class="check"><input type="checkbox" id="d3"><span><strong>Email.</strong> Search the inbox for: welcome, verify, password, receipt, statement, renewal, "your account". Each sender is a likely account.</span></label>
+<label class="check"><input type="checkbox" id="d4"><span><strong>Phone and tablet.</strong> Go through every screen of apps. Each app with a sign-in is a line. Look in the device's saved passwords and copy them into the vault.</span></label>
+<label class="check"><input type="checkbox" id="d5"><span><strong>Computer browsers.</strong> Export saved passwords, import them into the password manager, then delete them from the browser and delete the export file.</span></label>
+<label class="check"><input type="checkbox" id="d6"><span><strong>Money trail.</strong> Three months of bank and card statements. Every regular payment is an account somewhere.</span></label>
+<label class="check"><input type="checkbox" id="d7"><span><strong>Post.</strong> Note every sender for a month. Optional: USPS Informed Delivery emails a picture of each day's incoming letters.</span></label>
+<label class="check"><input type="checkbox" id="d8"><span><strong>Wallet and filing cabinet.</strong> Insurance cards, membership cards, pension papers, funeral plan.</span></label>
+<label class="check"><input type="checkbox" id="d9"><span><strong>Credit report</strong> from annualcreditreport.com. It lists credit accounts, including any that are not really {O}'s.</span></label>
+<label class="check"><input type="checkbox" id="d10"><span><strong>Ask people.</strong> {O}, family and helpers: "Is there anything you sign in to for {O}?" Logins saved on helpers' own devices get handed over and removed.</span></label>
+<label class="check"><input type="checkbox" id="d11"><span><strong>Give every line a tier</strong> (1 roots, 2 vital, 3 everyday, 4 not needed).</span></label>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> Why go through bank statements to find accounts?</summary><p>Because money leaves tracks. Anything that charges regularly is an account somewhere, whether or not anyone remembers opening it.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 4 ============ -->
+<details class="card" data-phase>
+<summary>Phase 4. Move each account into the vault <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> Now each key moves onto its hook, the same seven moves every time. The order matters: write the new password in the cabinet first, and only then change it on the website. The other way round, a dropped connection leaves you with a new password that exists nowhere.</div>
+<div class="box">
+<h3>The routine, the same for every account</h3>
+<ol>
+  <li><strong>Sign in</strong> with what the paper says. Two tries at most; after that use "forgot password", which goes to the email you now control.</li>
+  <li><strong>New password: vault first.</strong> Generate it and save the item in the password manager, then change it on the website.</li>
+  <li><strong>Fix the reset path.</strong> Recovery email is the main email. Recovery phone as the family agreed. Security answers are random words kept in the vault, not true facts.</li>
+  <li><strong>Second step.</strong> Turn it on. If the site offers an authenticator app, keep the code in the vault item so either keeper can produce it. Save backup codes in the vault.</li>
+  <li><strong>Test.</strong> Sign out. Sign in again from a different device using only the vault.</li>
+  <li><strong>Workbook.</strong> Mark it in the vault, set "last tested" to today, fill in the second step and the reset path.</li>
+  <li><strong>Paper.</strong> Strike that one line through. When every line on a page is struck, shred the page.</li>
+</ol>
+</div>
+<label class="check"><input type="checkbox" id="e1"><span><strong>Tier 1 accounts all done</strong> (should already be, from phase 2).</span></label>
+<label class="check"><input type="checkbox" id="e2"><span><strong>Tier 2 accounts all done.</strong></span></label>
+<label class="check"><input type="checkbox" id="e3"><span><strong>Tier 3 accounts all done.</strong></span></label>
+<label class="check"><input type="checkbox" id="e4"><span><strong>Tier 4 decided.</strong> Each one closed, or marked as left alone on purpose.</span></label>
+<label class="check"><input type="checkbox" id="e5"><span><strong>The paper box is empty</strong> and its contents shredded.</span></label>
+<label class="check"><input type="checkbox" id="e6"><span><strong>Nothing is saved in any browser or on any helper's device.</strong></span></label>
+<label class="check"><input type="checkbox" id="e7"><span><strong>The workbook shows no red flags on tier 1 and 2.</strong></span></label>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> Why write the new password in the cabinet before changing it on the website?</summary><p>If something interrupts you halfway, the cabinet already holds the new password. The other order can leave a password that is live on the website and written nowhere.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 5 ============ -->
+<details class="card" data-phase>
+<summary>Phase 5. Money, health and official access <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> Keys versus permission. This phase is not about getting in; you can already get in. It is about each institution knowing who is allowed to act, so that nothing freezes at the moment it is needed.</div>
+<p>United States, general guidance only. Confirm each with the institution and with the attorney.</p>
+<label class="check"><input type="checkbox" id="f1"><span><strong>Banks and credit unions.</strong> {A} takes the power of attorney to each one and asks for the agent's own online access. The vault may hold {O}'s own login for when {O} is using it with help; for acting on {O}'s behalf, use the access the bank gave the agent.</span></label>
+<label class="check"><input type="checkbox" id="f2"><span><strong>Investments and retirement accounts.</strong> Put the power of attorney on file and name a "trusted contact person" the firm may call if something looks wrong.</span></label>
+<label class="check"><input type="checkbox" id="f3"><span><strong>Social Security.</strong> It does not accept a power of attorney for managing benefits. If {O} cannot manage them, apply to be representative payee. The online account is for {O} alone.</span></label>
+<label class="check"><input type="checkbox" id="f4"><span><strong>Medicare and other insurers.</strong> File the authorization that names who may speak for {O} (Medicare: form CMS-10106, or call 1-800-MEDICARE with {O} present).</span></label>
+<label class="check"><input type="checkbox" id="f5"><span><strong>Doctors, hospital portals, pharmacy.</strong> Ask each for proxy or caregiver access, so a keeper has their own sign-in to {O}'s record.</span></label>
+<label class="check"><input type="checkbox" id="f6"><span><strong>Taxes.</strong> If someone deals with the IRS for {O}: Form 2848 (to act) or Form 8821 (to see information).</span></label>
+<label class="check"><input type="checkbox" id="f7"><span><strong>Freeze {O}'s credit</strong> at Equifax, Experian and TransUnion. It is free and stops new accounts being opened in {O}'s name. The three logins or PINs go in the vault.</span></label>
+<label class="check"><input type="checkbox" id="f8"><span><strong>Alerts.</strong> Turn on transaction and sign-in alerts at each bank and card, sent to the watched mailbox or a keeper's phone.</span></label>
+<label class="check"><input type="checkbox" id="f9"><span><strong>Map the automatic payments.</strong> In each workbook line, note which bank account or card pays it. Expired cards are the usual cause of a bill silently failing.</span></label>
+<label class="check"><input type="checkbox" id="f10"><span><strong>Later-on arrangements.</strong> Apple Legacy Contact, Google Inactive Account Manager, a Facebook legacy contact. Tell the executor named in the will that the workbook exists and where the envelope is.</span></label>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> The bank password is already in the cabinet. Why still take the legal document to the bank?</summary><p>The password lets you in. It does not tell the bank who you are or that you are allowed. When they notice an agent signing in as the Owner, they may freeze the account, and that tends to happen at the worst moment.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 6 ============ -->
+<details class="card" data-phase>
+<summary>Phase 6. Hand it to the family <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> A system that only two people understand has two points of failure. This phase makes it work for people who will never read any of this: a card on the fridge and two rules.</div>
+<label class="check"><input type="checkbox" id="g1"><span><strong>Finish the <a href="setup.html">Names</a> page</strong> and send the family the personal link it makes.</span></label>
+<label class="check"><input type="checkbox" id="g2"><span><strong>Print and place</strong> {O}'s card, the fridge card and the found-paper envelope label from <a href="printouts.html">printouts</a>.</span></label>
+<label class="check"><input type="checkbox" id="g3"><span><strong>Practise once with {O}:</strong> "the phone asks for something you do not know, what do you do?" The answer is on the card.</span></label>
+<label class="check"><input type="checkbox" id="g4"><span><strong>Walk each regular helper through the two rules,</strong> and act out one scam call with them.</span></label>
+<label class="check"><input type="checkbox" id="g5"><span><strong>Take the old notebooks out of the house.</strong> Leave an ordinary notepad for ordinary notes, with the found-paper envelope beside it.</span></label>
+<label class="check"><input type="checkbox" id="g6"><span><strong>Cut down scam calls.</strong> Register the numbers at donotcall.gov, turn on the carrier's spam filter, and decide whether to silence unknown callers (weigh that against missing a doctor's call).</span></label>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> A helper has read none of this. What two things must they know?</summary><p>Never guess a password: ring the Keeper. Never give a code, password or card number to anyone who contacted you.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 7 ============ -->
+<details class="card" data-phase>
+<summary>Phase 7. Keep it alive <span class="count"></span></summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> Nothing stays arranged by itself. This phase is the button on the smoke alarm: small, regular, slightly boring, and the reason everything else still works in two years.</div>
+<label class="check"><input type="checkbox" id="h1"><span><strong>First quarterly review done</strong> in the workbook's Review tab. Both keepers take turns running it.</span></label>
+<label class="check"><input type="checkbox" id="h2"><span><strong>Both keepers know the change order:</strong> vault first, then the website, then test, then the date in the workbook.</span></label>
+<label class="check"><input type="checkbox" id="h3"><span><strong>Both keepers know the surprise routine</strong> below.</span></label>
+<label class="check"><input type="checkbox" id="h4"><span><strong>Yearly items are in the calendar:</strong> re-read the power of attorney, pull the credit report, close unused accounts, check who has access, re-seal the envelope.</span></label>
+<div class="box">
+<h3>When anything surprising happens</h3>
+<p>A failed login, a lockout, a found note, a scam call, someone resetting something.</p>
+<ol>
+  <li><strong>Fix it.</strong></li>
+  <li><strong>Log it</strong> in the workbook: what happened and why it was possible.</li>
+  <li><strong>Change one thing</strong> so the system would have caught it. Aim the fix at the system. People who are blamed stop reporting.</li>
+</ol>
+</div>
+<details style="margin-top:12px"><summary class="sans"><strong>Check yourself:</strong> The same login has failed twice this year. What does that tell you?</summary><p>That the system has a gap, not that someone is careless. Find what made it possible and change one thing so it cannot happen a third time.</p></details>
+</div>
+</details>
+
+<!-- ============ PHASE 8 ============ -->
+<details class="card">
+<summary>Phase 8. When things change</summary>
+<div class="body">
+<div class="eg"><strong>Why this phase exists.</strong> Every arrangement of people changes eventually. Each change below is the same three moves: take back the keys, change the locks that person knew, update the cards.</div>
+<h3>A keeper, the Backup or the POA agent changes</h3>
+<p>Remove them from the shared vault and from Emergency Access. Change the root passwords. Re-seal the envelope. Update the <a href="setup.html">Names</a> page, send the new link, and reprint the cards. Log it.</p>
+<h3>A helper or carer leaves</h3>
+<p>If they ever knew a passcode or password, change it. Remove their face or fingerprint from the phone.</p>
+<h3>A new phone, tablet or computer</h3>
+<p>The Keeper sets it up, from the backup, with the same passcode. Erase the old device only after the new one is checked.</p>
+<h3>Hospital or a move into care</h3>
+<p>The phone goes with {O}; the card does not. Tell staff who the Keeper is. Update addresses in the workbook as accounts are changed.</p>
+<h3>{O} can no longer agree to things</h3>
+<p>{A} now decides, within the power of attorney. Check whether it needed a doctor's letter to take effect. Nothing in the vault changes.</p>
+<h3>After {O} has died</h3>
+<p>Stop signing in as {O}. The power of attorney has ended; the executor or personal representative takes over. The workbook becomes the estate's list of accounts to close or transfer, and the Legacy Contact can ask Apple for photos and messages. Keep the vault collection untouched until the estate is settled.</p>
+</div>
+</details>
+
+</div>
+<script src="config.js?v=40"></script>
+<script src="common.js?v=40"></script>
+</body>
+</html>

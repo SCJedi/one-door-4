@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbook</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+
+<h1>Workbook: the map of {O}'s accounts</h1>
+<div class="rule noprint">
+  <p class="big">No passwords in here. Ever.</p>
+  <p>This is the map: which accounts exist, how you get back into each one, and what still needs doing.
+  The passwords themselves live in the password manager. Because the map has no secrets, it can be shared with the POA agent and printed.</p>
+</div>
+
+<div class="eg noprint"><strong>Picture it.</strong> This is the floor plan of a house with many locked doors. Every door is marked, with a note of who to ring if its key is lost and the date someone last opened it. No keys are drawn on the plan, which is exactly why you may photocopy it. The keys hang in the cabinet (the password manager).</div>
+
+<div id="storebox" class="noprint"></div>
+<div id="savestate" class="box noprint">
+  <p class="sans" id="savedmsg"></p>
+  <p id="filemsg"></p>
+  <p><button class="btn" type="button" id="quicksave">Save a copy to a file now</button></p>
+  <p class="help">One workbook lives in each browser. To keep a second workbook (for another person, or your own), use a separate browser profile, or save this one to a file and open the other.</p>
+</div>
+
+<div class="tabs noprint" role="group" aria-label="Sections">
+  <button type="button" data-tab="accounts" aria-pressed="true">Accounts</button>
+  <button type="button" data-tab="review" aria-pressed="false">Review</button>
+  <button type="button" data-tab="log" aria-pressed="false">Log</button>
+  <button type="button" data-tab="data" aria-pressed="false">Data</button>
+</div>
+
+<!-- ================= ACCOUNTS ================= -->
+<section id="tab-accounts">
+  <div class="box">
+    <p class="sans" id="summary"></p>
+    <div class="bar"><div id="barfill"></div></div>
+    <p id="nextup"></p>
+    <p id="reviewdue" class="small"></p>
+  </div>
+
+  <p class="noprint">
+    <button class="btn" type="button" id="addbtn">Add an account</button>
+    <button class="btn alt" type="button" id="starterbtn">Add starter list</button>
+  </p>
+  <p class="help noprint"><b>Add an account</b> makes one line for one sign-in. <b>Add starter list</b> adds 24 common kinds of account (main email, bank, pharmacy, electricity and so on) as reminders: rename each to the real company, and delete the ones that do not apply. Pressing it twice does not add them twice.</p>
+
+  <details class="card noprint">
+    <summary>What do the red labels mean, and how do I clear them?</summary>
+    <div class="body">
+      <p>Each account shows what still needs doing. When nothing is left it turns green and says "All good".</p>
+      <div class="scroll"><table>
+        <tr><th>Label</th><th>Means</th><th>To clear it</th></tr>
+        <tr><td>Not in the vault</td><td>The current password is not saved in the password manager.</td><td>Save it there, then edit the account and tick "It is in the vault".</td></tr>
+        <tr><td>Never tested / Not tested for N days</td><td>Nobody has proved that the saved password still works. Tiers 1 and 2 go stale after 90 days, tier 3 after a year.</td><td>Sign out, sign in using only the vault, then press "Tested today".</td></tr>
+        <tr><td>Second step not checked</td><td>You have not looked at whether the account asks for a code after the password.</td><td>Look in the account's security settings and choose the matching option.</td></tr>
+        <tr><td>No second step</td><td>A stolen password alone would open this tier 1 or 2 account.</td><td>Turn on two-step sign-in for it.</td></tr>
+        <tr><td>Second step depends on one phone</td><td>Codes reach only the Owner's phone. If it is locked, lost or broken, nobody gets in.</td><td>Add a keeper's number, or move to an authenticator code kept in the vault, and save the backup codes.</td></tr>
+        <tr><td>Reset path not written down</td><td>Nobody has recorded where "forgot password" messages go.</td><td>Check the account's recovery email and phone and write them in.</td></tr>
+        <tr><td>Proper access still needed</td><td>Someone needs to act for the Owner here and the company has not recorded their authority.</td><td>Register the power of attorney or proxy with the company, then choose "Arranged".</td></tr>
+        <tr><td>Paper copy still exists</td><td>The password is still written or saved somewhere outside the vault.</td><td>Destroy or delete that copy, then untick the box.</td></tr>
+        <tr><td>Tier 4: close it...</td><td>Nobody uses this account.</td><td>Close it and set the status to Closed, or move it to tier 3 if it is wanted after all.</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <div class="box hide" id="form" data-nopersist>
+    <h3 id="formtitle">Add an account</h3>
+    <p class="help">Fill in what you know and save. Everything can be changed later, and empty boxes simply show up as things still to find out.</p>
+
+    <label class="fl" for="f-name">Name</label>
+    <input type="text" id="f-name" autocomplete="off" placeholder="Example: First National Bank, checking">
+    <p class="help">The company or service, the way the family would say it. One line per sign-in: two banks are two lines; a bank and its credit card with the same sign-in are one.</p>
+
+    <div class="two">
+      <div><label class="fl" for="f-cat">Kind</label>
+        <select id="f-cat"><option>Roots</option><option>Money</option><option>Health</option><option>Government</option><option>Home</option><option>Everyday</option><option>Other</option></select>
+        <p class="help pick" id="h-cat"></p></div>
+      <div><label class="fl" for="f-tier">Tier (how much it matters)</label>
+        <select id="f-tier"><option value="1">1. Root</option><option value="2">2. Vital</option><option value="3">3. Everyday</option><option value="4">4. Not needed</option></select>
+        <p class="help pick" id="h-tier"></p></div>
+      <div><label class="fl" for="f-status">Status (how far along)</label>
+        <select id="f-status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Moved to the vault</option><option value="closing">Being closed</option><option value="closed">Closed</option></select>
+        <p class="help pick" id="h-status"></p></div>
+      <div><label class="fl" for="f-verified">Last tested</label>
+        <input type="date" id="f-verified">
+        <p class="help">The last day someone signed out, then signed back in using <b>only</b> what is in the vault. Not the day the password was changed. Leave empty if that has never been done.</p></div>
+      <div><label class="fl" for="f-twofa">Second step when signing in</label>
+        <select id="f-twofa">
+          <option value="unknown">Not checked yet</option>
+          <option value="none">None</option>
+          <option value="vault">Authenticator code kept in the vault</option>
+          <option value="sms-both">Text to the Owner's phone and a keeper's</option>
+          <option value="sms-person">Text to the Owner's phone only</option>
+          <option value="app-person">App on the Owner's phone only</option>
+          <option value="email">Code by email</option>
+          <option value="other">Other (see notes)</option>
+        </select>
+        <p class="help">After the password, does the account ask for a code or an approval? Also called two-step or two-factor sign-in.</p>
+        <p class="help pick" id="h-twofa"></p></div>
+      <div><label class="fl" for="f-legal">Proper access for an agent or proxy</label>
+        <select id="f-legal"><option value="na">Not applicable</option><option value="needed">Still needed</option><option value="done">Arranged</option></select>
+        <p class="help">Does someone need to act on the Owner's behalf here, with the company's knowledge?</p>
+        <p class="help pick" id="h-legal"></p></div>
+    </div>
+
+    <label class="fl" for="f-login">Sign-in name</label>
+    <input type="text" id="f-login" autocomplete="off" placeholder="Example: pat.smith@example.com">
+    <p class="help">Whatever goes in the "username" or "email" box on the sign-in page. <b>Not the password.</b> If you do not know it yet, leave it empty.</p>
+
+    <label class="fl" for="f-recovery">Where do reset messages go?</label>
+    <input type="text" id="f-recovery" autocomplete="off" placeholder="Example: main email, and a text to the mobile ending 1234">
+    <p class="help">If you pressed "Forgot password" today, which email address or phone would get the message? If nobody knows, finding out is the first job for this account.</p>
+
+    <label class="fl" for="f-pays">Money in or out</label>
+    <input type="text" id="f-pays" autocomplete="off" placeholder="Example: autopay from checking ending 5678 on the 15th">
+    <p class="help">How this account is paid, or what it pays. <b>Last four digits only.</b> Never a full card or bank account number. Leave empty if no money moves.</p>
+
+    <label class="fl" for="f-notes">Notes</label>
+    <textarea id="f-notes" placeholder="Example: phone support insists on speaking to the Owner. Paper statements still arrive monthly."></textarea>
+    <p class="help">What the next keeper would wish they had been told. <b>Never a password, PIN, security answer or full account number.</b> Those go in the password manager item for this account.</p>
+
+    <p class="sans" style="margin-top:12px"><label><input type="checkbox" id="f-invault"> It is in the vault</label></p>
+    <p class="help">Tick only when the current, working password is saved in the password manager where both keepers can see it.</p>
+    <p class="sans" style="margin-top:12px"><label><input type="checkbox" id="f-paper"> A copy of the password still exists outside the vault</label></p>
+    <p class="help">On paper, in a notebook, in a phone note, in a photo, or saved in a browser. Tick it while that copy exists; untick it once the copy is destroyed.</p>
+
+    <p id="formwarn" class="note hide"></p>
+    <p>
+      <button class="btn" type="button" id="savebtn">Save</button>
+      <button class="btn alt" type="button" id="cancelbtn">Cancel</button>
+      <button class="btn danger hide" type="button" id="delbtn">Delete</button>
+    </p>
+    <p class="help">"Delete" removes the line from the map (for a mistake or a duplicate). For an account that really existed and is now shut, set the status to Closed instead, so there is a record.</p>
+  </div>
+
+  <div class="noprint">
+    <label class="fl" for="filter">Show</label>
+    <select id="filter">
+      <option value="all">Everything</option>
+      <option value="flag">Only what needs attention</option>
+      <option value="1">Tier 1 (roots)</option><option value="2">Tier 2 (vital)</option><option value="3">Tier 3 (everyday)</option><option value="4">Tier 4 (not needed)</option>
+      <option value="closed">Closed</option>
+    </select>
+    <p class="help">The list is always sorted with the most important unfinished accounts first.</p>
+  </div>
+  <div id="list"></div>
+  <p id="empty" class="lead">Nothing here yet. Press "Add starter list" for the usual accounts, then delete what does not apply.</p>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section id="tab-review" class="hide" data-nopersist>
+  <h2>Three-month review</h2>
+  <p class="help">About twenty minutes, every three months, by either keeper. Tick what you actually did. Anything left unticked is written into the log as "not done", so the next review picks it up.</p>
+  <p id="lastreview" class="lead"></p>
+  <div id="reviewlist">
+    <label class="check"><input type="checkbox"><span>The Backup keeper, alone, opened the vault and signed in to the main email.</span></label>
+    <label class="check"><input type="checkbox"><span>The recorded passcode opens the phone (and tablet, and computer).</span></label>
+    <label class="check"><input type="checkbox"><span>The phone's last backup is from this week, and storage is not full.</span></label>
+    <label class="check"><input type="checkbox"><span>The Apple or Google account password signs in.</span></label>
+    <label class="check"><input type="checkbox"><span>Every tier 1 and 2 account tested and dated; no red labels left on them.</span></label>
+    <label class="check"><input type="checkbox"><span>Paper sweep of the home done; Found Paper envelope emptied.</span></label>
+    <label class="check"><input type="checkbox"><span>Watched mailbox checked: nothing unexpected, no new forwarding rules.</span></label>
+    <label class="check"><input type="checkbox"><span>Bank and card statements glanced over for anything unfamiliar.</span></label>
+    <label class="check"><input type="checkbox"><span>Log read through; anything that happened twice has a real fix.</span></label>
+    <label class="check"><input type="checkbox"><span>Names and numbers on the cards are right; people who left are removed.</span></label>
+    <label class="check"><input type="checkbox"><span>The envelope is sealed, and re-sealed if a root changed.</span></label>
+    <label class="check"><input type="checkbox"><span>The Owner was asked whether anything has been asking for passwords or bothering them on the phone.</span></label>
+    <label class="check"><input type="checkbox"><span>Workbook saved to a file and the file put in the password manager.</span></label>
+  </div>
+  <label class="fl" for="reviewby">Run by</label>
+  <input type="text" id="reviewby" autocomplete="off" placeholder="Your name or initials">
+  <p><button class="btn" type="button" id="reviewdone">Record this review</button></p>
+  <p id="reviewmsg" class="good hide"></p>
+</section>
+
+<!-- ================= LOG ================= -->
+<section id="tab-log" class="hide">
+  <h2>Log</h2>
+  <p class="lead">Every change and every surprise, with its cause. The log is how the two keepers stay in step and how the same slip is kept from happening twice.</p>
+  <div class="box">
+    <div class="two">
+      <div><label class="fl" for="l-type">Kind</label>
+        <select id="l-type"><option>Change</option><option>Surprise</option><option>Found paper</option><option>Scam attempt</option><option>Decision</option><option>Note</option></select>
+        <p class="help pick" id="h-ltype"></p></div>
+      <div><label class="fl" for="l-by">By</label><input type="text" id="l-by" autocomplete="off" placeholder="Your name or initials">
+        <p class="help">Who is writing this entry.</p></div>
+    </div>
+    <label class="fl" for="l-text">What happened</label>
+    <textarea id="l-text" placeholder="Example: Pharmacy login failed for a helper. Cause: password was reset by phone last month and not recorded. Changed: only keepers reset; vault updated and tested."></textarea>
+    <p class="help">Three parts make a useful entry: what happened, why it was possible, what was changed so it cannot repeat. No passwords.</p>
+    <p><button class="btn" type="button" id="logadd">Add to the log</button></p>
+  </div>
+  <div id="loglist"></div>
+</section>
+
+<!-- ================= DATA ================= -->
+<section id="tab-data" class="hide">
+  <h2>Data</h2>
+  <div class="box">
+    <h3>Save a copy</h3>
+    <p>Downloads one file holding the accounts and the log. Do this after every sitting. Keep the file in the password manager (as an attachment or in a secure note), where both keepers can reach it.</p>
+    <p class="help">The file has no passwords, but it is a list of where the Owner has accounts, so treat it as private: do not email it or leave it in a shared folder.</p>
+    <p><button class="btn" type="button" id="exportbtn">Save a copy (workbook file)</button>
+       <button class="btn alt" type="button" id="csvbtn">Save as spreadsheet (CSV)</button>
+       <button class="btn alt" type="button" id="printbtn">Print the account list</button></p>
+    <p class="help"><b>Workbook file</b> (.json) is the one this page can open again. <b>Spreadsheet</b> (.csv) opens in Excel or Google Sheets for reading or sharing with the POA agent; it cannot be opened back in here. <b>Print</b> gives a paper list for a meeting with a bank or attorney.</p>
+  </div>
+  <div class="box">
+    <h3>Open a copy</h3>
+    <p>Use this to move the workbook to another device, to hand it to the other keeper, or to get it back after the browser lost it. Choose a workbook file saved from this page.</p>
+    <p class="help">Opening a file <b>replaces</b> what is in this browser. You are shown both counts first and nothing changes until you confirm.</p>
+    <input type="file" id="importfile" accept=".json,application/json">
+    <p id="importmsg" class="note hide"></p>
+    <p><button class="btn danger hide" type="button" id="importgo">Replace what is here with this file</button></p>
+  </div>
+  <div class="box">
+    <h3>Start again</h3>
+    <p>Removes the accounts and the log from this browser. Save a copy first. Names and tick boxes on other pages are not touched.</p>
+    <p><button class="btn danger" type="button" id="wipebtn">Erase this workbook</button></p>
+  </div>
+</section>
+
+</div>
+<script src="config.js?v=40"></script>
+<script src="common.js?v=40"></script>
+<script src="workbook.js?v=40"></script>
+</body>
+</html>

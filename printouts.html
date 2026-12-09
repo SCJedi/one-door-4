@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printouts for {O}'s system</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+
+<h1>Printouts</h1>
+<p class="lead">Each sheet prints on its own. Names and numbers come from the <a href="setup.html">Names</a> page. Anything left empty there prints as a line to fill in by hand.
+Sheets 4 and 5 are filled in <strong>by hand after printing</strong>. Never type those answers into a computer.</p>
+
+<h2>1. {O}'s card</h2>
+<p class="noprint">Large print, for beside the chair or the phone. <button class="btn" type="button" data-print="#s1">Print this</button></p>
+<div class="sheet huge" id="s1">
+  <h3 data-named="owner">{O}</h3>
+  <p>You do not have to remember any passwords.</p>
+  <p>If the phone asks for something you do not know:</p>
+  <div class="stop">STOP. CALL <span class="up-k">{K}</span>.</div>
+  <p><span class="line ph-k">&nbsp;</span></p>
+  <p>If anyone rings and asks for a number or a password, hang up.</p>
+</div>
+
+<h2>2. The fridge card</h2>
+<p class="noprint">For helpers and visitors. <button class="btn" type="button" data-print="#s2">Print this</button></p>
+<div class="sheet" id="s2">
+  <h3>{O}'s phone, tablet and accounts</h3>
+  <div class="stop">NEVER GUESS A PASSWORD.<br>NEVER GIVE A CODE TO A CALLER.</div>
+  <ol>
+    <li>Asked for a password or passcode: two tries, then stop and call.</li>
+    <li>"Try again in ... minutes": wait. Do not press anything.</li>
+    <li>"Security Lockout", "Hello", reset, erase or install: call before touching.</li>
+    <li>Found a paper with passwords: into the Found Paper envelope. Do not use it.</li>
+    <li>A bill or official letter: photo it and send it to the Keeper.</li>
+    <li>New device, new account, online purchase: call first.</li>
+    <li>A pop-up nobody understands: choose Later or Cancel, photo it.</li>
+  </ol>
+  <p><strong>Keeper:</strong> <span class="line nm-k">&nbsp;</span> &nbsp; <span class="line ph-k">&nbsp;</span></p>
+  <p><strong>Backup:</strong> <span class="line nm-b">&nbsp;</span> &nbsp; <span class="line ph-b">&nbsp;</span></p>
+  <p style="font-size:.8rem">Waiting is always safe. Nobody will be cross about a phone call.</p>
+</div>
+
+<h2>3. Helper wallet cards</h2>
+<p class="noprint">Cut into four. <button class="btn" type="button" data-print="#s3">Print this</button></p>
+<div class="sheet" id="s3">
+  <div class="cards4">
+    <div><strong>{O}'s logins</strong><br>Never guess. Never give a code to a caller.<br>Keeper <span class="line nm-k" style="min-width:5em">&nbsp;</span> <span class="line ph-k" style="min-width:7em">&nbsp;</span><br>Backup <span class="line nm-b" style="min-width:5em">&nbsp;</span> <span class="line ph-b" style="min-width:7em">&nbsp;</span></div>
+    <div><strong>{O}'s logins</strong><br>Never guess. Never give a code to a caller.<br>Keeper <span class="line nm-k" style="min-width:5em">&nbsp;</span> <span class="line ph-k" style="min-width:7em">&nbsp;</span><br>Backup <span class="line nm-b" style="min-width:5em">&nbsp;</span> <span class="line ph-b" style="min-width:7em">&nbsp;</span></div>
+    <div><strong>{O}'s logins</strong><br>Never guess. Never give a code to a caller.<br>Keeper <span class="line nm-k" style="min-width:5em">&nbsp;</span> <span class="line ph-k" style="min-width:7em">&nbsp;</span><br>Backup <span class="line nm-b" style="min-width:5em">&nbsp;</span> <span class="line ph-b" style="min-width:7em">&nbsp;</span></div>
+    <div><strong>{O}'s logins</strong><br>Never guess. Never give a code to a caller.<br>Keeper <span class="line nm-k" style="min-width:5em">&nbsp;</span> <span class="line ph-k" style="min-width:7em">&nbsp;</span><br>Backup <span class="line nm-b" style="min-width:5em">&nbsp;</span> <span class="line ph-b" style="min-width:7em">&nbsp;</span></div>
+  </div>
+</div>
+
+<h2>4. The sealed envelope sheet</h2>
+<p class="noprint">The roots, by hand. Seal it, sign across the flap, date it. The POA agent keeps it locked away. Re-seal after any root changes.
+<button class="btn" type="button" data-print="#s4">Print this</button></p>
+<div class="sheet" id="s4">
+  <h3>Sealed envelope: {O}</h3>
+  <p style="font-size:.85rem">Fill in by hand. Open only if the vault cannot be reached. Whoever opens it writes their name and the date on the outside and tells both keepers.</p>
+  <table>
+    <tr><th style="width:34%">Root</th><th>Username or number</th><th>Password, passcode or PIN</th></tr>
+    <tr><td>Main email</td><td>&nbsp;<br>&nbsp;</td><td></td></tr>
+    <tr><td>Apple or Google account</td><td>&nbsp;<br>&nbsp;</td><td></td></tr>
+    <tr><td>Phone passcode</td><td>&nbsp;<br>&nbsp;</td><td></td></tr>
+    <tr><td>Tablet or computer passcode</td><td>&nbsp;<br>&nbsp;</td><td></td></tr>
+    <tr><td>Mobile carrier account and PIN</td><td>&nbsp;<br>&nbsp;</td><td></td></tr>
+  </table>
+  <p>Keepers' own emergency sheets are kept at: <span class="wide"></span></p>
+  <p>Vault: password manager ________________, shared collection "{O}". Keeper ________________  Backup ________________</p>
+  <p>Sealed on <span class="line">&nbsp;</span> by <span class="line">&nbsp;</span></p>
+</div>
+
+<h2>5. Keeper's own emergency sheet</h2>
+<p class="noprint">One per keeper, kept locked at the keeper's own home. Without it, a forgotten master passphrase cannot be recovered.
+<button class="btn" type="button" data-print="#s5">Print this</button></p>
+<div class="sheet" id="s5">
+  <h3>Password-manager emergency sheet</h3>
+  <p style="font-size:.85rem">Fill in by hand. Keep locked away. Not for {O}'s house.</p>
+  <p>Whose vault: <span class="wide"></span></p>
+  <p>password-manager sign-in email: <span class="wide"></span></p>
+  <p>Master passphrase: <span class="wide"></span></p>
+  <p>Two-step recovery code: <span class="wide"></span></p>
+  <p>Emergency Access is granted to: <span class="wide"></span></p>
+  <p>Written on <span class="line">&nbsp;</span></p>
+</div>
+
+<h2>6. Found Paper envelope label</h2>
+<p class="noprint">Tape to an envelope and leave it where the notebook used to live. <button class="btn" type="button" data-print="#s6">Print this</button></p>
+<div class="sheet" id="s6">
+  <h3>FOUND PAPER</h3>
+  <div class="stop">Any note with a password, code or PIN goes in here.</div>
+  <ul>
+    <li>Do not use what is written on it.</li>
+    <li>Do not copy it or photograph it.</li>
+    <li>Tell {K} that something is in the envelope.</li>
+  </ul>
+  <p style="font-size:.85rem">Writing things down is a good habit. This is simply where those notes go now.</p>
+</div>
+
+<h2>7. Quarterly review sheet</h2>
+<p class="noprint">The same list is in the workbook's Review tab; this is for doing it on paper at {O}'s house. <button class="btn" type="button" data-print="#s7">Print this</button></p>
+<div class="sheet" id="s7">
+  <h3>Three-month review: {O}</h3>
+  <p>Date <span class="line">&nbsp;</span> Run by <span class="line">&nbsp;</span></p>
+  <table>
+    <tr><th style="width:8%">Done</th><th>Check</th></tr>
+    <tr><td></td><td>The Backup, alone, opened the vault and signed in to the main email.</td></tr>
+    <tr><td></td><td>The recorded passcode opens the phone (and tablet, and computer).</td></tr>
+    <tr><td></td><td>The phone's last backup is from this week. Storage is not full.</td></tr>
+    <tr><td></td><td>The Apple or Google account password signs in.</td></tr>
+    <tr><td></td><td>Every tier 1 and 2 account in the workbook: tested, date updated, no red flags.</td></tr>
+    <tr><td></td><td>Paper sweep of the house: drawers, by the phone, wallet, the Found Paper envelope emptied.</td></tr>
+    <tr><td></td><td>The watched mailbox: nothing unexpected, no new forwarding rules.</td></tr>
+    <tr><td></td><td>Bank and card statements glanced over for anything unfamiliar.</td></tr>
+    <tr><td></td><td>The log read through: any slip that happened twice gets a real fix.</td></tr>
+    <tr><td></td><td>Names and numbers on the cards are still right. Helpers who left have been removed.</td></tr>
+    <tr><td></td><td>The envelope is still sealed, and re-sealed if a root changed.</td></tr>
+    <tr><td></td><td>{O} was asked: "Has anything been asking you for passwords or bothering you on the phone?"</td></tr>
+    <tr><td></td><td>The workbook was exported and the file saved in the vault.</td></tr>
+  </table>
+  <p>Next review on <span class="line">&nbsp;</span></p>
+</div>
+
+</div>
+<script src="config.js?v=40"></script>
+<script src="common.js?v=40"></script>
+<script>
+(function () {
+  var C = CareKit.names;
+  function put(cls, val) {
+    if (!val) { return; }
+    CareKit.all("." + cls).forEach(function (el) { el.textContent = val; el.classList.remove("line"); });
+  }
+  put("ph-k", C.keeperPhone);
+  put("ph-b", C.backupPhone); put("nm-k", C.keeper); put("nm-b", C.backup);
+  CareKit.all(".up-k").forEach(function (el) { el.textContent = el.textContent.toUpperCase(); });
+}());
+</script>
+</body>
+</html>

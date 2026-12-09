@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked phone: what to do</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body class="lvl-1">
+<div class="wrap">
+<nav id="nav"></nav>
+
+<h1>Locked phone: what to do</h1>
+<p class="lead">For anyone standing next to {O}'s phone or tablet. Pick what the screen shows, or type a word in the box. The steps name iPhone screens; the Android section is further down.</p>
+
+<div class="rule">
+  <p class="big">Not sure of the passcode? Do not guess. Put the phone down and call.</p>
+  <p>Every wrong guess counts. A few wrong tries and the phone makes everyone wait. Ten wrong tries and it locks for good and has to be erased. Waiting costs nothing.</p>
+</div>
+<div class="eg"><strong>Why is it so strict?</strong> The phone cannot see who is holding it. The number typed in is the only evidence it ever gets. One wrong number is a slip; ten is somebody working through the possibilities, which is what a thief does. Three relatives each trying the number they remember look, to the phone, exactly the same.</div>
+<div class="good">
+  <p data-named="keeper"><strong>Call {K}.</strong> No answer: call {B}.</p>
+  <p data-unnamed="keeper"><strong>Call the Keeper,</strong> the person who holds the logins. No answer: call the Backup keeper.</p>
+  <p class="callrow"></p>
+</div>
+
+<div class="tools">
+  <label for="q">Ask or search. Try: unavailable, lockout, hello, code, contacts, lost</label>
+  <input id="q" type="search" autocomplete="off" placeholder="Type a word or a question">
+  <div class="levels" role="group" aria-label="How much detail">
+    <button type="button" data-lvl="1" aria-pressed="true">Keep it simple</button>
+    <button type="button" data-lvl="2" aria-pressed="false">More detail</button>
+    <button type="button" data-lvl="3" aria-pressed="false">I am the keeper</button>
+  </div>
+  <p class="help">The same answers at three depths. "Keep it simple" is enough for helpers. "I am the keeper" adds the settings and the erase-and-restore steps.</p>
+  <div id="count" aria-live="polite"></div>
+</div>
+
+<h2>What do you see right now?</h2>
+
+<details class="card" data-k="forgot passcode cannot remember number pin wrong tries guessing lock screen enter passcode">
+<summary><span class="tag t-wait">Stop</span>The passcode will not come to mind</summary>
+<div class="body">
+<ol>
+  <li><strong>Stop.</strong> Two tries is plenty.</li>
+  <li>Have {O} look straight at the phone, or rest a finger on the round button if there is one. It may open by itself.</li>
+  <li>If it does not, call the Keeper for the passcode.</li>
+  <li>Type it slowly, one number at a time.</li>
+  <li>Do not make up a new passcode, and do not change it.</li>
+</ol>
+<div class="l2"><p>A phone that opens by face or fingerprint still demands the passcode after being switched off and on, after an update, and every few days. Being asked now and then is normal.</p>
+<p>Wrong guesses add up. The count only returns to zero when the correct passcode is typed.</p></div>
+<div class="l3"><p>If the passcode was changed within the last three days, recent iPhone software lets the previous passcode reset it: after wrong attempts tap <span class="path">Forgot Passcode?</span> and look for the option to enter the previous one.</p></div>
+</div>
+</details>
+
+<details class="card" data-k="iphone unavailable try again in minutes timer disabled locked out wait">
+<summary><span class="tag t-wait">Wait</span>Screen says "iPhone Unavailable, try again in ... minutes"</summary>
+<div class="body">
+<ol>
+  <li>This is a time-out. <strong>Nothing has been erased.</strong></li>
+  <li>Do not press anything. Leave the phone on its charger and let the timer run out.</li>
+  <li>While you wait, call the Keeper and get the correct passcode.</li>
+  <li>When the timer ends, type the correct passcode once, slowly.</li>
+  <li>Still not sure of it? Do not try again. Each wrong try makes the wait longer.</li>
+</ol>
+<div class="l2"><p>The waits grow: about a minute, then several minutes, then an hour or more. Older phones say "iPhone is disabled". Emergency calls still work: tap Emergency.</p></div>
+<div class="l3"><p>The tenth wrong attempt ends in a permanent lockout that only an erase clears. Treat any timer screen as the last safe moment to fetch the real passcode.</p></div>
+</div>
+</details>
+
+<details class="card" data-k="security lockout forgot passcode erase iphone no timer permanently locked reset wipe recovery mode connect to computer">
+<summary><span class="tag t-call">Call</span>Screen says "Security Lockout", or there is no timer</summary>
+<div class="body">
+<ol>
+  <li>The phone now has to be erased to get back in. If backups were on, everything comes back afterwards.</li>
+  <li><strong>Call the Keeper.</strong> Do not tap "Forgot Passcode?" or "Erase iPhone" yourself.</li>
+  <li>Keep the phone on its charger and near the home Wi-Fi.</li>
+</ol>
+<div class="l2"><p>Before anything is erased, the Keeper needs the Apple Account email and password in hand. After the erase the phone refuses to start until they are entered.</p>
+<p>Apple cannot open a locked iPhone without erasing it either, in a shop or by phone.</p></div>
+<div class="l3"><ol>
+  <li>First confirm the Apple Account password works by signing in at icloud.com from another device, and check there that a recent backup and the contacts exist.</li>
+  <li>With the phone on Wi-Fi or mobile data: <span class="path">Forgot Passcode?</span> &gt; start the reset &gt; enter the Apple Account password. If asked about the eSIM, keep it so phone service survives.</li>
+  <li>No such option or no connection: put the phone in recovery mode with a cable and a computer and choose Restore, or book an Apple Store visit.</li>
+  <li>Then follow "The phone says Hello" below.</li>
+</ol>
+<p>Apple's own steps: support.apple.com, search "forgot iPhone passcode".</p></div>
+</div>
+</details>
+
+<details class="card" data-k="hello setup new phone erased restore from icloud backup quick start welcome">
+<summary><span class="tag t-call">Call</span>The phone says "Hello" like a brand new phone</summary>
+<div class="body">
+<ol>
+  <li>It has been erased. Call the Keeper.</li>
+  <li><strong>Do not tap through the screens.</strong> One of them decides whether contacts, photos and messages come back.</li>
+</ol>
+<div class="l2"><p>The right choice on the apps-and-data screen is <strong>From iCloud Backup</strong>. Setting up as new, or only holding the phone near another device, can leave contacts behind.</p></div>
+<div class="l3"><ol>
+  <li>Join Wi-Fi. Sign in with the Owner's Apple Account (this also clears Activation Lock).</li>
+  <li>Choose <span class="path">From iCloud Backup</span> and pick the newest backup from before the lockout.</li>
+  <li>Set the <strong>same passcode</strong> that is recorded in the vault.</li>
+  <li>Set up Face ID or Touch ID again. Leave the phone on Wi-Fi and power until everything has downloaded.</li>
+  <li>Check contacts, photos, messages and that calls work. Update "last tested" in the workbook.</li>
+</ol></div>
+</div>
+</details>
+
+<details class="card" data-k="apple account apple id password sign in icloud asks for password iforgot">
+<summary><span class="tag t-call">Call</span>The phone asks for the Apple Account (Apple ID) password</summary>
+<div class="body">
+<ol>
+  <li>This is a different, longer secret than the passcode. Do not guess.</li>
+  <li>Tap "Not Now" or "Cancel" if you can. The phone keeps working.</li>
+  <li>Tell the Keeper.</li>
+</ol>
+<div class="l2"><p>The Apple Account is the master key: the backup, the photos and the ability to set the phone up again all hang on it. Guessing can lock the account itself, which takes far longer to fix than a locked phone.</p></div>
+<div class="l3"><p>If it is truly lost: reset it from another device signed in to the same account (<span class="path">Settings &gt; [name] &gt; Sign-In &amp; Security &gt; Change Password</span>), at iforgot.apple.com, or with a Recovery Contact. With none of those, Apple's account recovery has a waiting period.</p></div>
+</div>
+</details>
+
+<details class="card" data-k="code six digit verification popped up text message two factor allow dont allow sign in requested">
+<summary><span class="tag t-wait">Stop</span>A 6-digit code or "sign-in requested" box appeared</summary>
+<div class="body">
+<ol>
+  <li>Did a keeper tell you, just now, to expect it? Then tap Allow and read the code to them.</li>
+  <li>Not expecting it? Tap <strong>Don't Allow</strong>, give the code to nobody, and tell the Keeper.</li>
+</ol>
+<div class="l2"><p>Whoever gets the code gets into the account. That is why strangers ask for them.</p></div>
+</div>
+</details>
+
+<details class="card" data-k="scam call caller text email apple support bank asking for code password remote access gift card">
+<summary><span class="tag t-call">Hang up</span>Someone called or texted asking for a code or password</summary>
+<div class="body">
+<ol>
+  <li><strong>It is a scam.</strong> Apple, Google, banks and phone companies do not ring and ask for codes or passwords.</li>
+  <li>Hang up. Do not read out any number on the screen. Do not tap links or install anything.</li>
+  <li>Tell the Keeper, even if nothing was given away.</li>
+</ol>
+<div class="l3"><p>If something was given out: change the Apple or Google account password at once, review trusted devices and phone numbers on the account, and ring the bank if money is involved.</p></div>
+</div>
+</details>
+
+<details class="card" data-k="contacts photos messages missing gone disappeared empty after reset restore">
+<summary><span class="tag t-ok">Ask</span>Contacts or photos are missing</summary>
+<div class="body">
+<ol>
+  <li>Do not delete anything and do not erase anything.</li>
+  <li>Tell the Keeper. They are usually still saved and can be switched back on.</li>
+</ol>
+<div class="l3"><ol>
+  <li><span class="path">Settings &gt; [name] &gt; iCloud</span>: Contacts ON, Photos ON. For contacts, toggle off then on and choose Merge.</li>
+  <li>Sign in at icloud.com and look in Contacts. If they are there, they will sync down.</li>
+  <li>Check other accounts that may hold contacts (Gmail, Outlook) in the Contacts settings.</li>
+  <li>In the Contacts app tap Lists and choose All Contacts.</li>
+  <li>icloud.com &gt; Data Recovery &gt; Restore Contacts, if an older archive is listed.</li>
+  <li>Last resort: erase and restore from a backup dated before the problem.</li>
+</ol></div>
+</div>
+</details>
+
+<details class="card" data-k="lost stolen broken cracked dropped water wont turn on find my replacement new phone">
+<summary><span class="tag t-call">Call</span>The phone is lost, stolen or broken</summary>
+<div class="body">
+<ol>
+  <li>Call the Keeper. They can see it on a map, make it ring, lock it, or erase it from far away.</li>
+  <li>A replacement phone can be filled from the saved backup.</li>
+</ol>
+<div class="l3"><p>iPhone: icloud.com/find or the Find My app. Android: google.com/android/find. Mark it lost first; erase only if it will not be recovered. If stolen, ring the phone company to suspend the line.</p></div>
+</div>
+</details>
+
+<details class="card" data-k="pop up message update software install storage full unknown later not now">
+<summary><span class="tag t-ok">Fine</span>A message popped up that nobody understands</summary>
+<div class="body">
+<ol>
+  <li>Take a photo of it with your own phone.</li>
+  <li>"Later", "Not Now" or "Cancel" is always a safe choice.</li>
+  <li>Send the photo to the Keeper.</li>
+</ol>
+<div class="l2"><p>"Storage is full" matters: when cloud storage is full, the nightly backup stops. Tell the Keeper the same day.</p></div>
+</div>
+</details>
+
+<details class="card" data-k="android samsung pixel google pin pattern too many attempts locked find hub factory reset">
+<summary><span class="tag t-wait">Stop</span>It is an Android phone (Samsung, Pixel and others)</summary>
+<div class="body">
+<ol>
+  <li>The same rule: two tries, then stop and call the Keeper.</li>
+  <li>A countdown after wrong tries is a time-out. Wait it out; nothing is erased.</li>
+  <li>A sign-in box for the Google account is the master key. Do not guess it.</li>
+</ol>
+<div class="l2"><p>Android screens and wording differ by maker, so the exact messages will not match this page. The principles are identical.</p></div>
+<div class="l3"><p>A forgotten PIN or pattern generally means erasing the phone (from google.com/android/find, or the maker's own find-my service, or recovery mode) and restoring from the Google backup. After an erase the phone demands the Google account that was on it. Check that Google backup, contacts sync and Find are on before any of this is needed, and follow the maker's current instructions.</p></div>
+</div>
+</details>
+
+<h2>Keeper: set the phone up so this never hurts</h2>
+<p class="help">One time, with the phone in hand. Menu names move between software versions; use the search box at the top of Settings if a path does not match. Ticks are remembered on this device.</p>
+<div data-phase>
+<p class="small"><span class="count"></span> done</p>
+<label class="check" data-k="passcode record vault test erase data off"><input type="checkbox" id="p1"><span><strong>Settle one passcode</strong> the Owner can type, record it in the vault, test it twice. <span class="path">Settings &gt; Face ID &amp; Passcode &gt; Erase Data</span>: OFF, so ten wrong guesses do not wipe the phone on their own.</span></label>
+<label class="check" data-k="face id touch id helper alternate appearance fingerprint"><input type="checkbox" id="p2"><span><strong>Face or fingerprint unlock</strong> working for the Owner. Optional: add one trusted helper as the alternate appearance or a second fingerprint.</span></label>
+<label class="check" data-k="icloud backup on last successful storage"><input type="checkbox" id="p3"><span><strong>Backup ON.</strong> <span class="path">Settings &gt; [name] &gt; iCloud &gt; iCloud Backup</span>. Press Back Up Now and see a fresh date. Check there is enough storage.</span></label>
+<label class="check" data-k="icloud contacts photos sync"><input type="checkbox" id="p4"><span><strong>Contacts and Photos saved to the cloud.</strong> Then sign in at icloud.com and see the contacts there yourself.</span></label>
+<label class="check" data-k="trusted phone number codes keeper"><input type="checkbox" id="p5"><span><strong>Add a keeper's mobile as a trusted phone number</strong> under <span class="path">Sign-In &amp; Security</span>, so codes can reach a keeper when this phone is locked.</span></label>
+<label class="check" data-k="recovery contact legacy contact"><input type="checkbox" id="p6"><span><strong>Add a Recovery Contact and a Legacy Contact</strong> on the same screen.</span></label>
+<label class="check" data-k="find my on"><input type="checkbox" id="p7"><span><strong>Find My ON.</strong></span></label>
+<label class="check" data-k="medical id emergency contacts"><input type="checkbox" id="p8"><span><strong>Medical ID filled in</strong> in the Health app, with emergency contacts, shown when locked.</span></label>
+<label class="check" data-k="second device tablet signed in"><input type="checkbox" id="p9"><span><strong>A second device signed in to the same account</strong> (a tablet, for instance) and its passcode recorded. It can receive codes and reset the account password.</span></label>
+</div>
+
+<p id="nomatch" class="note hide">Nothing matches that. Try one word, such as locked, code, erase or contacts. Or call the Keeper.</p>
+</div>
+<script src="config.js?v=40"></script>
+<script src="common.js?v=40"></script>
+</body>
+</html>

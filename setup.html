@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body>
+<div class="wrap">
+<nav id="nav"></nav>
+
+<h1>Names</h1>
+<p class="lead">Optional. Fill this in and every page and printout uses your family's names instead of "the Owner" and "the Keeper".
+You also get a personal link to send to relatives, so the pages show the same names on their phones.</p>
+
+<div id="storebox"></div>
+
+<div class="box" data-nopersist>
+  <h3>The person being helped</h3>
+  <label class="fl" for="n-owner">The Owner: what the family calls them</label>
+  <input type="text" id="n-owner" autocomplete="off" maxlength="60" placeholder="Examples: Mom, Grandpa Joe, Aunt Pat">
+  <p class="help">The Owner is the person whose accounts are being looked after. Use the name helpers will recognise at a glance, because it appears on the fridge card. If this is for yourself, use your first name.</p>
+
+  <h3>The Keeper</h3>
+  <label class="fl" for="n-keeper">Keeper's name</label>
+  <input type="text" id="n-keeper" autocomplete="off" maxlength="60" placeholder="Example: Sam">
+  <p class="help">The one person who holds all the logins in the password manager and makes every change. First name is enough.</p>
+  <label class="fl" for="n-keeperPhone">Keeper's phone number</label>
+  <input type="text" id="n-keeperPhone" autocomplete="off" maxlength="30" inputmode="tel" placeholder="Example: 555 010 0123">
+  <p class="help">The number helpers should ring. It becomes a tap-to-call button on the family page and is printed on the cards. Leave it empty to write it on the printed cards by hand instead.</p>
+
+  <h3>The Backup keeper</h3>
+  <label class="fl" for="n-backup">Backup keeper's name</label>
+  <input type="text" id="n-backup" autocomplete="off" maxlength="60" placeholder="Example: Alex">
+  <p class="help">A second person who can reach the vault alone and is rung when the Keeper does not answer. Should not live in the same household as the Keeper if you can avoid it.</p>
+  <label class="fl" for="n-backupPhone">Backup keeper's phone number</label>
+  <input type="text" id="n-backupPhone" autocomplete="off" maxlength="30" inputmode="tel" placeholder="Example: 555 010 0456">
+
+  <h3>The POA agent</h3>
+  <label class="fl" for="n-agent">POA agent's name</label>
+  <input type="text" id="n-agent" autocomplete="off" maxlength="60" placeholder="Example: Sam (same person as the Keeper is fine)">
+  <p class="help">The person named in the Owner's power of attorney, if there is one. They hold the sealed envelope and deal with banks and agencies. Leave empty if there is no power of attorney, or if this is for yourself.</p>
+
+  <p><button class="btn" type="button" id="savenames">Save names</button> <button class="btn alt" type="button" id="clearnames">Clear names</button></p>
+  <p id="namesmsg" class="good hide"></p>
+  <p class="help">Do not put anything here you would not print on a card stuck to the fridge. No passwords, no addresses, no dates of birth.</p>
+</div>
+
+<h2>Your family's link</h2>
+<div class="box" data-nopersist>
+  <p>Names are kept in <strong>this</strong> browser only. For relatives to see them on their own phones, send them this link. The names travel inside the link itself; this site does not store them.</p>
+  <label class="fl" for="famlink">Link to the family page, with your names</label>
+  <textarea class="out" id="famlink" readonly></textarea>
+  <p><button class="btn" type="button" data-copy="famlink">Copy the link</button> <span class="small" id="copymsg"></span></p>
+  <p class="help">Anyone who has the link can read the names and phone numbers in it. Send it to family and helpers directly; do not post it publicly. After a name or number changes, send the new link.</p>
+
+  <label class="fl" for="fammsg">A message you can send with it</label>
+  <textarea class="out" id="fammsg" style="min-height:15em"></textarea>
+  <p><button class="btn alt" type="button" data-copy="fammsg">Copy the message</button></p>
+  <p class="help">Edit it to sound like you before sending.</p>
+</div>
+
+</div>
+<script src="config.js?v=40"></script>
+<script src="common.js?v=40"></script>
+<script>
+(function () {
+  var K = window.CareKit;
+  var $ = function (id) { return document.getElementById(id); };
+  var names = K.names;
+
+  function read() {
+    var n = {};
+    K.FIELDS.forEach(function (f) {
+      var v = $("n-" + f).value.replace(/[<>{}]/g, "").trim();
+      if (v) { n[f] = v; }
+    });
+    return n;
+  }
+  function link(n) {
+    var base = location.href.split("#")[0].replace(/setup\.html.*$/, "family.html");
+    var parts = [];
+    K.FIELDS.forEach(function (f) { if (n[f] && f !== "agent") { parts.push(f + "=" + encodeURIComponent(n[f])); } });
+    return base + (parts.length ? "#" + parts.join("&") : "");
+  }
+  function message(n) {
+    var owner = n.owner || "[name]", keeper = n.keeper || "[Keeper]", backup = n.backup || "[Backup]";
+    return "Hi everyone,\n\n" +
+      "We are setting up one simple system for " + owner + "'s phone, passwords and online accounts, so nobody gets locked out and nobody has to guess.\n\n" +
+      "There are only two rules for everyone:\n" +
+      "1. Never guess a password or passcode. Call " + keeper + (n.keeperPhone ? " on " + n.keeperPhone : "") +
+      ". If there is no answer, call " + backup + (n.backupPhone ? " on " + n.backupPhone : "") + ".\n" +
+      "2. Never give a code, password or card number to anyone who contacts you or " + owner + ".\n\n" +
+      "If you find a note with passwords on it, please do not use it: put it in the Found Paper envelope and tell " + keeper + ".\n\n" +
+      "This page says what to do in every situation. Please save it to your phone:\n" + link(n) + "\n\n" +
+      "Waiting is always safe. Nobody will ever be cross about a phone call.\n\nThank you.";
+  }
+  function refresh() {
+    var n = read();
+    $("famlink").value = link(n);
+    $("fammsg").value = message(n);
+  }
+
+  K.FIELDS.forEach(function (f) {
+    $("n-" + f).value = names[f] || "";
+    $("n-" + f).addEventListener("input", refresh);
+  });
+  refresh();
+
+  $("savenames").addEventListener("click", function () {
+    var ok = K.save("names", JSON.stringify(read()));
+    var m = $("namesmsg");
+    m.className = ok ? "good" : "rule";
+    m.textContent = ok ? "Saved in this browser. Open any other page to see the names in use."
+                       : "This browser would not save. The link below still works: copy it and use it to open the pages.";
+  });
+  $("clearnames").addEventListener("click", function () {
+    K.FIELDS.forEach(function (f) { $("n-" + f).value = ""; });
+    K.drop("names");
+    refresh();
+    $("namesmsg").className = "good";
+    $("namesmsg").textContent = "Names cleared from this browser.";
+  });
+  K.all("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var box = $(b.getAttribute("data-copy"));
+      var done = function () { $("copymsg").textContent = "Copied."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(done, function () { box.select(); $("copymsg").textContent = "Press Ctrl+C (or tap Copy) to copy the selected text."; });
+      } else {
+        box.select();
+        $("copymsg").textContent = "Press Ctrl+C (or tap Copy) to copy the selected text.";
+      }
+    });
+  });
+}());
+</script>
+</body>
+</html>

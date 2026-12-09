@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A step-by-step guide that sets up one simple family system for passwords, phones and online accounts.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121c2d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One Door">
+<meta property="og:description" content="Stop the family getting locked out of phones and accounts. A free step-by-step guide.">
+<meta property="og:image" content="https://scjedi.github.io/one-door-4/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>The guide</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=40">
+<style>
+html{font-size:calc(20px * var(--scale))}
+.wrap{max-width:640px;padding:10px 16px 48px}
+
+/* where am I */
+#where{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.7rem;color:var(--soft);min-height:48px}
+#chapter{font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);text-align:right}
+.backlink{min-height:44px;padding:0 12px 0 0;border:0;background:none;color:var(--accent);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.backlink:hover{text-decoration:underline}
+#prog{display:flex;gap:6px;margin:0 0 16px}
+#prog span{flex:1 1 0;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+#prog span i{display:block;height:100%;width:0;background:var(--go);border-radius:999px;transition:width .35s ease}
+
+/* the card */
+#stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 24px 30px;text-align:center;box-shadow:var(--shadow)}
+#stage.in{animation:rise .24s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#stage h1{font-size:1.45rem;font-weight:650;letter-spacing:-.02em;margin:.5em 0 .45em;line-height:1.2}
+#stage h1:focus{outline:none}
+#stage h1.long{font-size:1.12rem;line-height:1.35;letter-spacing:-.01em;text-align:left}
+#stage p{font-size:1rem;margin:.6em auto;max-width:30em}
+#stage .left{text-align:left}
+
+/* the mark at the top of each card */
+#face{margin:0 auto}
+#face svg{display:block;width:100%;height:100%}
+#face.mark{width:52px;height:52px}
+#face.mark.big{width:84px;height:84px;filter:drop-shadow(0 10px 18px rgba(18,70,196,.28))}
+#face.badge{width:56px;height:56px;border-radius:50%;padding:14px}
+#face.badge.big{width:84px;height:84px;padding:20px}
+#face.badge.cheer{background:var(--ok-bg);color:var(--ok)}
+#face.badge.think{background:var(--chip);color:var(--accent)}
+#face.badge.kind{background:var(--warn-bg);color:var(--warn)}
+#face.pic{width:150px;height:100px;color:var(--accent);background:var(--chip);border-radius:14px;padding:8px 14px}
+
+/* instruction-sheet steps: big numerals, one action each */
+.nums{list-style:none;counter-reset:n;padding:0;margin:16px 0;text-align:left}
+.nums li{counter-increment:n;display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.4}
+.nums li:last-child{border-bottom:0}
+.nums li::before{content:counter(n);flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:600;font-size:.9rem;
+  font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center}
+.nums li span{padding-top:3px}
+.rulerow{display:flex;gap:12px;align-items:center;text-align:left;border-radius:10px;padding:11px 14px;margin:8px 0;font-size:.88rem;font-weight:600}
+.rulerow b{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem}
+.rulerow.no{background:var(--stop-bg);color:var(--stop)}
+.rulerow.no b{background:#a4211b}
+.rulerow.yes{background:var(--ok-bg);color:var(--ok)}
+.rulerow.yes b{background:#12633a}
+#stage textarea.out{width:100%;min-height:6.5em;font-family:inherit;font-size:.82rem;line-height:1.4;text-align:left;margin-top:6px}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.party i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{top:110%;margin-left:40px;transform:rotate(720deg)}}
+.eyebrow{font-size:.64rem !important;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:1.4em auto 0 !important}
+
+/* buttons */
+.go{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;font-size:1.02rem;min-height:58px;min-width:62%;
+  padding:12px 28px;border:0;border-radius:12px;background:var(--go);color:var(--go-ink);cursor:pointer;margin:18px 6px 4px;text-decoration:none;
+  transition:transform .08s ease,filter .12s ease}
+.go:hover{filter:brightness(1.1)}
+.go:active{transform:translateY(1px)}
+.go[disabled]{background:var(--chip);color:var(--soft);cursor:not-allowed;filter:none}
+.go.second{background:var(--card);color:var(--ink);border:1px solid var(--line);min-width:0;font-size:.86rem;min-height:52px}
+.go.second:hover{border-color:var(--accent);filter:none}
+.go.act{border-color:var(--accent);color:var(--accent);min-width:62%}
+.go.glow{flex-direction:column;font-size:1.12rem;min-height:66px;min-width:72%;box-shadow:0 8px 20px rgba(18,70,196,.28)}
+.go small{display:block;font-size:.58em;font-weight:500;opacity:.9;margin-top:2px}
+@media (prefers-reduced-motion: reduce){#stage.in{animation:none}#prog span i{transition:none}}
+
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:.94rem;line-height:1.35;min-height:62px;
+  padding:13px 16px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt::before{content:"";flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:2px solid var(--soft);background:var(--card);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:.72rem;line-height:1}
+.opt:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.opt.right,.opt.on{border-color:var(--ok);background:var(--ok-bg);font-weight:600;box-shadow:none}
+.opt.right::before,.opt.on::before{content:"\2713";background:var(--ok);border-color:var(--ok);color:var(--card)}
+.opt.wrong{opacity:.55;cursor:not-allowed;box-shadow:none}
+.opt.wrong::before{content:"\2715";color:var(--soft)}
+.gridpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0}
+.gridpick .opt{margin:0;min-height:56px;font-size:.84rem}
+
+.reply{text-align:left;border-radius:12px;padding:14px 16px;margin:14px 0;font-size:.98rem}
+.reply.yes{background:var(--ok-bg);border:1px solid var(--ok)}
+.reply.no{background:var(--warn-bg);color:var(--warn);border:1px solid transparent}
+.reply .verdict{display:block;font-weight:600;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.reply.yes .verdict{color:var(--ok)}
+
+.field{text-align:left;margin:14px 0}
+.field label{font-size:.82rem;font-weight:600;display:block;margin-bottom:6px}
+.field input{font-size:1.1rem;padding:14px;min-height:58px}
+.steps{text-align:left;list-style:none;padding:0;margin:10px 0}
+.steps label{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;cursor:pointer;background:var(--card)}
+.steps input{width:28px;height:28px;flex:0 0 auto;margin-top:2px}
+.steps label.done{border-color:var(--ok);background:var(--ok-bg)}
+.howto{text-align:left;margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--card)}
+.howto summary{font-size:.86rem;cursor:pointer;color:var(--accent);font-weight:600;min-height:48px;display:flex;align-items:center}
+.howto li{margin:.5em 0}
+.quiet{font-size:.74rem !important;color:var(--soft)}
+.linkish{background:none;border:0;color:var(--accent);text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer;margin:6px 8px;min-height:44px}
+
+/* home screen for someone coming back */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 6px;text-align:left}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);color:var(--ink);text-decoration:none;display:block}
+a.stat:hover{border-color:var(--accent)}
+.stat b{display:block;font-size:1.4rem;font-weight:650;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:.74rem;line-height:1.4;color:var(--soft)}
+.stat.alert{border-color:var(--warn);background:var(--warn-bg)}
+.stat.alert span{color:var(--warn)}
+.trust{list-style:none;padding:0;margin:10px auto 0;max-width:23em;text-align:left;font-size:.86rem}
+.trust li{padding:7px 0 7px 34px;position:relative}
+.trust li::before{content:"\2713";position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;background:var(--ok-bg);color:var(--ok);
+  font-weight:bold;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+
+#savenote{text-align:center;font-size:.7rem;color:var(--soft);margin:16px 0 0}
+#savenote.bad{color:var(--stop);font-weight:600;font-size:.85rem;background:var(--stop-bg);border-radius:10px;padding:10px}
+</style>
+</head>
+<body>
+<header class="site stick" id="bar">
+  <div class="inner">
+    <a class="brand" id="brandslot" href="index.html">One Door</a>
+    <span class="grow"></span>
+    <button type="button" class="hbtn" id="listenbtn" hidden>Listen</button>
+    <button type="button" class="hbtn" id="menubtn">Menu</button>
+  </div>
+</header>
+<div class="wrap">
+  <div id="where"><button type="button" class="backlink" id="backbtn">&larr; Back</button><span id="chapter"></span><span id="stepno"></span></div>
+  <div id="prog" role="progressbar" aria-label="How far through the guide" aria-valuemin="0" aria-valuemax="100"></div>
+  <main id="stage">
+    <div id="face" class="mark big"></div>
+    <div id="body">
+      <h1>One Door</h1>
+      <p>This guide needs JavaScript switched on in your browser.</p>
+    </div>
+  </main>
+  <p id="savenote"></p>
+</div>
+<script src="config.js?v=40"></script>
+<script src="common.js?v=40"></script>
+<script src="workbook.js?v=40"></script>
+<script src="wizard.js?v=40"></script>
+</body>
+</html>
